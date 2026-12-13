@@ -1789,7 +1789,9 @@
                         "description": "Number of results per page (1-100). Defaults to 10.",
                         "schema": {
                             "type": "integer",
-                            "default": 10
+                            "default": 10,
+                            "minimum": 1,
+                            "maximum": 100
                         }
                     }
                 ],
@@ -3677,7 +3679,9 @@
                         "description": "Number of results per page (1-50). Defaults to 20.",
                         "schema": {
                             "type": "integer",
-                            "default": 20
+                            "default": 20,
+                            "minimum": 1,
+                            "maximum": 50
                         }
                     }
                 ],
@@ -4475,7 +4479,9 @@
                         "description": "Number of monthly buckets, oldest first (1-24). Defaults to 12.",
                         "schema": {
                             "type": "integer",
-                            "default": 12
+                            "default": 12,
+                            "minimum": 1,
+                            "maximum": 24
                         }
                     }
                 ],
@@ -4562,7 +4568,9 @@
                         "description": "Number of monthly buckets, oldest first (1-24). Defaults to 12.",
                         "schema": {
                             "type": "integer",
-                            "default": 12
+                            "default": 12,
+                            "minimum": 1,
+                            "maximum": 24
                         }
                     }
                 ],
@@ -5003,7 +5011,9 @@
                         "description": "Number of results per page (1-100). Defaults to 20.",
                         "schema": {
                             "type": "integer",
-                            "default": 20
+                            "default": 20,
+                            "minimum": 1,
+                            "maximum": 100
                         }
                     }
                 ],
@@ -6855,7 +6865,9 @@
                         "description": "Length of the by-day window in days (1-365). Defaults to 30.",
                         "schema": {
                             "type": "integer",
-                            "default": 30
+                            "default": 30,
+                            "minimum": 1,
+                            "maximum": 365
                         }
                     }
                 ],
@@ -6960,7 +6972,9 @@
                         "description": "Length of the by-day window in days (1-365). Defaults to 30.",
                         "schema": {
                             "type": "integer",
-                            "default": 30
+                            "default": 30,
+                            "minimum": 1,
+                            "maximum": 365
                         }
                     }
                 ],

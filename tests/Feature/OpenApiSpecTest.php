@@ -358,16 +358,16 @@ class OpenApiSpecTest extends TestCase
     public function test_pagination_and_window_parameters_are_documented(): void
     {
         $expected = [
-            '/hardware' => ['per_page', 10],
-            '/hardware/{hardware}/audits' => ['per_page', 20],
-            '/hr/personnel' => ['per_page', 20],
-            '/hr/analytics/headcount-trend' => ['months', 12],
-            '/hr/analytics/vacancy-trend' => ['months', 12],
-            '/reports/todos' => ['days', 30],
-            '/reports/tickets' => ['days', 30],
+            '/hardware' => ['per_page', 10, 1, 100],
+            '/hardware/{hardware}/audits' => ['per_page', 20, 1, 50],
+            '/hr/personnel' => ['per_page', 20, 1, 100],
+            '/hr/analytics/headcount-trend' => ['months', 12, 1, 24],
+            '/hr/analytics/vacancy-trend' => ['months', 12, 1, 24],
+            '/reports/todos' => ['days', 30, 1, 365],
+            '/reports/tickets' => ['days', 30, 1, 365],
         ];
 
-        foreach ($expected as $path => [$name, $default]) {
+        foreach ($expected as $path => [$name, $default, $minimum, $maximum]) {
             $parameters = $this->paths()[$path]['get']['parameters'] ?? [];
             $parameter = null;
 
@@ -381,6 +381,8 @@ class OpenApiSpecTest extends TestCase
             $this->assertNotNull($parameter, "{$path} must document its `{$name}` query parameter.");
             $this->assertSame('integer', $parameter['schema']['type'] ?? null, "{$path} `{$name}` must be an integer.");
             $this->assertSame($default, $parameter['schema']['default'] ?? null, "{$path} `{$name}` must document its default.");
+            $this->assertSame($minimum, $parameter['schema']['minimum'] ?? null, "{$path} `{$name}` must document its minimum.");
+            $this->assertSame($maximum, $parameter['schema']['maximum'] ?? null, "{$path} `{$name}` must document its maximum.");
         }
     }
 

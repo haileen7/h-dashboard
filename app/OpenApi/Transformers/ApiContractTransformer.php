@@ -82,25 +82,25 @@ final class ApiContractTransformer implements DocumentTransformer
      */
     private const DOCUMENTED_QUERY_PARAMETERS = [
         'hardware' => [
-            ['name' => 'per_page', 'description' => 'Number of results per page (1-100). Defaults to 10.', 'default' => 10],
+            ['name' => 'per_page', 'description' => 'Number of results per page (1-100). Defaults to 10.', 'default' => 10, 'minimum' => 1, 'maximum' => 100],
         ],
         'hardware/{hardware}/audits' => [
-            ['name' => 'per_page', 'description' => 'Number of results per page (1-50). Defaults to 20.', 'default' => 20],
+            ['name' => 'per_page', 'description' => 'Number of results per page (1-50). Defaults to 20.', 'default' => 20, 'minimum' => 1, 'maximum' => 50],
         ],
         'hr/personnel' => [
-            ['name' => 'per_page', 'description' => 'Number of results per page (1-100). Defaults to 20.', 'default' => 20],
+            ['name' => 'per_page', 'description' => 'Number of results per page (1-100). Defaults to 20.', 'default' => 20, 'minimum' => 1, 'maximum' => 100],
         ],
         'hr/analytics/headcount-trend' => [
-            ['name' => 'months', 'description' => 'Number of monthly buckets, oldest first (1-24). Defaults to 12.', 'default' => 12],
+            ['name' => 'months', 'description' => 'Number of monthly buckets, oldest first (1-24). Defaults to 12.', 'default' => 12, 'minimum' => 1, 'maximum' => 24],
         ],
         'hr/analytics/vacancy-trend' => [
-            ['name' => 'months', 'description' => 'Number of monthly buckets, oldest first (1-24). Defaults to 12.', 'default' => 12],
+            ['name' => 'months', 'description' => 'Number of monthly buckets, oldest first (1-24). Defaults to 12.', 'default' => 12, 'minimum' => 1, 'maximum' => 24],
         ],
         'reports/todos' => [
-            ['name' => 'days', 'description' => 'Length of the by-day window in days (1-365). Defaults to 30.', 'default' => 30],
+            ['name' => 'days', 'description' => 'Length of the by-day window in days (1-365). Defaults to 30.', 'default' => 30, 'minimum' => 1, 'maximum' => 365],
         ],
         'reports/tickets' => [
-            ['name' => 'days', 'description' => 'Length of the by-day window in days (1-365). Defaults to 30.', 'default' => 30],
+            ['name' => 'days', 'description' => 'Length of the by-day window in days (1-365). Defaults to 30.', 'default' => 30, 'minimum' => 1, 'maximum' => 365],
         ],
     ];
 
@@ -304,8 +304,10 @@ final class ApiContractTransformer implements DocumentTransformer
                 continue;
             }
 
-            $type = new IntegerType;
-            $type->default($definition['default']);
+            $type = (new IntegerType)
+                ->default($definition['default'])
+                ->setMin($definition['minimum'])
+                ->setMax($definition['maximum']);
 
             $operation->addParameters([
                 Parameter::make($definition['name'], 'query')
